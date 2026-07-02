@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pari Khare — Web Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #EEF2F5;
+    --panel: #FFFFFF;
+    --ink: #1B2430;
+    --ink-soft: #5A6472;
+    --line: #D7DEE4;
+    --coral: #FF6B4A;
+    --teal: #1FA396;
+    --amber: #E8A93A;
+    --code-bg: #1B2430;
+    --code-text: #E8ECEF;
+    --code-line: #4A5568;
+  }
+
+  *{ margin:0; padding:0; box-sizing:border-box; }
+
+  html{ scroll-behavior:smooth; }
+
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'Inter', sans-serif;
+    line-height:1.6;
+  }
+
+  a{ color:inherit; text-decoration:none; }
+
+  ::selection{ background:var(--amber); color:var(--ink); }
+
+  /* ---------- Tab bar ---------- */
+  .tabbar{
+    position:sticky; top:0; z-index:50;
+    display:flex; align-items:center;
+    background:var(--panel);
+    border-bottom:1px solid var(--line);
+    overflow-x:auto;
+    padding:0 12px;
+  }
+  .tabbar .brand{
+    font-family:'JetBrains Mono', monospace;
+    font-weight:700;
+    font-size:14px;
+    padding:14px 16px 14px 4px;
+    color:var(--coral);
+    white-space:nowrap;
+  }
+  .tabbar nav{ display:flex; }
+  .tabbar button{
+    font-family:'JetBrains Mono', monospace;
+    font-size:13px;
+    background:none; border:none; cursor:pointer;
+    padding:14px 16px;
+    color:var(--ink-soft);
+    border-right:1px solid var(--line);
+    white-space:nowrap;
+    transition:color .15s ease, background .15s ease;
+  }
+  .tabbar button:hover{ color:var(--ink); background:var(--bg); }
+  .tabbar button:focus-visible{ outline:2px solid var(--teal); outline-offset:-2px; }
+
+  section{ padding:88px 24px; max-width:900px; margin:0 auto; }
+
+  .eyebrow{
+    font-family:'JetBrains Mono', monospace;
+    font-size:13px;
+    color:var(--teal);
+    margin-bottom:10px;
+    display:flex; align-items:center; gap:8px;
+  }
+  .eyebrow::before{ content:"//"; color:var(--line); font-weight:700; }
+
+  h2{
+    font-family:'JetBrains Mono', monospace;
+    font-size:clamp(24px, 4vw, 34px);
+    font-weight:700;
+    margin-bottom:28px;
+  }
+
+  /* ---------- Hero ---------- */
+  .hero{
+    padding-top:64px;
+    display:grid; gap:36px;
+  }
+  .hero-tag{
+    font-family:'JetBrains Mono', monospace;
+    color:var(--teal); font-size:14px; margin-bottom:10px;
+  }
+  .hero-tag::before{ content:"$ "; color:var(--ink-soft); }
+  .hero h1{
+    font-family:'JetBrains Mono', monospace;
+    font-size:clamp(36px, 6vw, 58px);
+    font-weight:800;
+    line-height:1.1;
+    letter-spacing:-0.5px;
+  }
+  .hero h1 span{ color:var(--coral); }
+  .hero p.tagline{
+    color:var(--ink-soft); font-size:18px; max-width:520px; margin-top:14px;
+  }
+
+  .code-window{
+    background:var(--code-bg);
+    border-radius:10px;
+    overflow:hidden;
+    box-shadow:0 20px 40px -20px rgba(27,36,48,0.4);
+  }
+  .code-chrome{
+    display:flex; gap:7px; align-items:center;
+    padding:12px 16px; background:#141a23;
+  }
+  .code-chrome span{ width:11px; height:11px; border-radius:50%; display:inline-block; }
+  .code-chrome span:nth-child(1){ background:#FF6B4A; }
+  .code-chrome span:nth-child(2){ background:#E8A93A; }
+  .code-chrome span:nth-child(3){ background:#1FA396; }
+  .code-chrome .filename{
+    font-family:'JetBrains Mono', monospace; font-size:12px; color:var(--code-line);
+    margin-left:8px;
+  }
+  .code-body{ display:flex; font-family:'JetBrains Mono', monospace; font-size:14.5px; }
+  .gutter{
+    padding:20px 14px; text-align:right; color:var(--code-line);
+    user-select:none; background:#161d27;
+  }
+  .code-body pre{ padding:20px 20px; overflow-x:auto; color:var(--code-text); }
+  .tok-key{ color:#7FD6C4; }
+  .tok-str{ color:#F2B76B; }
+  .tok-punc{ color:var(--code-line); }
+  .tok-kw{ color:#FF8B70; }
+
+  /* ---------- About ---------- */
+  .about-grid{
+    display:grid; grid-template-columns:180px 1fr; gap:40px; align-items:start;
+  }
+  .avatar{
+    width:180px; height:180px; border-radius:14px;
+    background:linear-gradient(145deg, var(--coral), var(--amber));
+    display:flex; align-items:center; justify-content:center;
+    font-family:'JetBrains Mono', monospace;
+    font-size:52px; font-weight:800; color:var(--panel);
+    box-shadow:0 16px 30px -14px rgba(255,107,74,0.5);
+    object-fit:cover;
+  }
+  .about-grid p{ color:var(--ink-soft); font-size:16px; margin-bottom:14px; }
+  .about-grid strong{ color:var(--ink); }
+
+  /* ---------- Skills ---------- */
+  .skills-block{ background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:28px; }
+  .skill-group{ margin-bottom:22px; }
+  .skill-group:last-child{ margin-bottom:0; }
+  .skill-group .label{
+    font-family:'JetBrains Mono', monospace; font-size:12px; color:var(--ink-soft);
+    margin-bottom:10px; text-transform:uppercase; letter-spacing:0.5px;
+  }
+  .pills{ display:flex; flex-wrap:wrap; gap:10px; }
+  .pill{
+    font-family:'JetBrains Mono', monospace; font-size:13px;
+    padding:7px 14px; border-radius:20px;
+    background:var(--bg); border:1px solid var(--line); color:var(--ink);
+  }
+
+  /* ---------- Projects ---------- */
+  .project-grid{ display:grid; gap:22px; }
+  .project-card{
+    background:var(--panel); border:1px solid var(--line); border-radius:12px;
+    overflow:hidden; display:grid; grid-template-columns:220px 1fr;
+    transition:transform .18s ease, box-shadow .18s ease;
+  }
+  .project-card:hover{ transform:translateY(-3px); box-shadow:0 20px 30px -20px rgba(27,36,48,0.25); }
+  .project-thumb{
+    min-height:160px;
+    display:flex; align-items:center; justify-content:center;
+    font-family:'JetBrains Mono', monospace; font-size:13px; color:#fff;
+  }
+  .project-thumb.p1{ background:linear-gradient(135deg,#1FA396,#1B2430); }
+  .project-thumb.p2{ background:linear-gradient(135deg,#E8A93A,#FF6B4A); }
+  .project-thumb.p3{ background:linear-gradient(135deg,#4A5568,#1B2430); }
+  .project-body{ padding:24px; }
+  .project-body h3{ font-family:'JetBrains Mono', monospace; font-size:18px; margin-bottom:8px; }
+  .project-body p{ color:var(--ink-soft); font-size:14.5px; margin-bottom:16px; }
+  .project-links{ display:flex; gap:16px; }
+  .project-links a{
+    font-family:'JetBrains Mono', monospace; font-size:13px; color:var(--teal);
+    border-bottom:1px solid transparent;
+  }
+  .project-links a:hover{ border-bottom-color:var(--teal); }
+
+  /* ---------- Resume ---------- */
+  .resume-box{
+    background:var(--panel); border:1px solid var(--line); border-radius:12px;
+    padding:32px; display:flex; align-items:center; justify-content:space-between; gap:20px; flex-wrap:wrap;
+  }
+  .resume-box p{ color:var(--ink-soft); max-width:420px; }
+  .btn{
+    font-family:'JetBrains Mono', monospace; font-size:14px; font-weight:600;
+    padding:13px 24px; border-radius:8px; display:inline-block;
+    background:var(--ink); color:#fff; transition:background .15s ease, transform .15s ease;
+  }
+  .btn:hover{ background:var(--coral); transform:translateY(-2px); }
+
+  /* ---------- Contact ---------- */
+  .contact-grid{ display:grid; gap:16px; }
+  .contact-row{
+    background:var(--panel); border:1px solid var(--line); border-radius:10px;
+    padding:20px 24px; display:flex; align-items:center; justify-content:space-between;
+    transition:border-color .15s ease;
+  }
+  .contact-row:hover{ border-color:var(--teal); }
+  .contact-row .k{ font-family:'JetBrains Mono', monospace; font-size:13px; color:var(--ink-soft); }
+  .contact-row .v{ font-weight:600; }
+
+  /* ---------- Footer ---------- */
+  footer{
+    border-top:1px solid var(--line);
+    padding:32px 24px;
+    display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:14px;
+    max-width:900px; margin:0 auto;
+    font-family:'JetBrains Mono', monospace; font-size:13px; color:var(--ink-soft);
+  }
+  footer .links{ display:flex; gap:18px; }
+  footer .links a:hover{ color:var(--coral); }
+
+  @media (max-width:640px){
+    .about-grid{ grid-template-columns:1fr; }
+    .avatar{ width:110px; height:110px; font-size:36px; }
+    .project-card{ grid-template-columns:1fr; }
+    section{ padding:64px 20px; }
+  }
+
+  :focus-visible{ outline:2px solid var(--teal); outline-offset:3px; }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ scroll-behavior:auto !important; transition:none !important; }
+  }
+</style>
+</head>
+<body>
+
+  <div class="tabbar">
+    <div class="brand">pari-khare</div>
+    <nav>
+      <button onclick="document.getElementById('about').scrollIntoView()">about.js</button>
+      <button onclick="document.getElementById('skills').scrollIntoView()">skills.json</button>
+      <button onclick="document.getElementById('projects').scrollIntoView()">projects/</button>
+      <button onclick="document.getElementById('resume').scrollIntoView()">resume.pdf</button>
+      <button onclick="document.getElementById('contact').scrollIntoView()">contact.md</button>
+    </nav>
+  </div>
+
+  <!-- ================= HERO ================= -->
+  <section class="hero">
+    <div>
+      <div class="hero-tag">whoami</div>
+      <h1>Pari Khare<br><span>Web Developer</span></h1>
+      <p class="tagline">I build clean, responsive websites with HTML, CSS &amp; JavaScript — from first commit to deployed page.</p>
+    </div>
+
+    <div class="code-window">
+      <div class="code-chrome">
+        <span></span><span></span><span></span>
+        <span class="filename">developer.js</span>
+      </div>
+      <div class="code-body">
+        <div class="gutter">1<br>2<br>3<br>4<br>5<br>6<br>7</div>
+        <pre><span class="tok-kw">const</span> <span class="tok-key">developer</span> <span class="tok-punc">=</span> <span class="tok-punc">{</span>
+  <span class="tok-key">name</span><span class="tok-punc">:</span> <span class="tok-str">"Pari Khare"</span><span class="tok-punc">,</span>
+  <span class="tok-key">role</span><span class="tok-punc">:</span> <span class="tok-str">"Web Developer"</span><span class="tok-punc">,</span>
+  <span class="tok-key">stack</span><span class="tok-punc">:</span> <span class="tok-punc">[</span><span class="tok-str">"HTML"</span><span class="tok-punc">,</span> <span class="tok-str">"CSS"</span><span class="tok-punc">,</span> <span class="tok-str">"JavaScript"</span><span class="tok-punc">]</span><span class="tok-punc">,</span>
+  <span class="tok-key">status</span><span class="tok-punc">:</span> <span class="tok-str">"available for work"</span>
+<span class="tok-punc">};</span></pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ABOUT ================= -->
+  <section id="about">
+    <div class="eyebrow">about.js</div>
+    <h2>A little about me</h2>
+    <div class="about-grid">
+      <img class="avatar" src="pari.jpg" alt="Pari Khare">
+      <div>
+        <p>Hi, I'm <strong>Pari Khare</strong>, a Computer Science &amp; Engineering student at GL Bajaj Group of Institutions (specializing in AI &amp; Machine Learning) and a web developer who enjoys turning ideas into working websites.</p>
+        <p>I'm comfortable building layouts and interfaces from scratch using <strong>HTML</strong>, <strong>CSS</strong>, and <strong>JavaScript</strong>, and I'm always adding new tools to that list — currently exploring Java, Python, and UI/UX design fundamentals.</p>
+        <p>I've participated in the Smart India Hackathon 2025, won the WePower Track Preliminary Round, and took part in the IEEE Innovation Challenge 2024 — I enjoy building things that solve real problems.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SKILLS ================= -->
+  <section id="skills">
+    <div class="eyebrow">skills.json</div>
+    <h2>What I work with</h2>
+    <div class="skills-block">
+      <div class="skill-group">
+        <div class="label">Core</div>
+        <div class="pills">
+          <span class="pill">HTML</span>
+          <span class="pill">CSS</span>
+          <span class="pill">JavaScript (basics)</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="label">Programming</div>
+        <div class="pills">
+          <span class="pill">Java</span>
+          <span class="pill">Python (basics)</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="label">Design</div>
+        <div class="pills">
+          <span class="pill">UI/UX Design Fundamentals</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PROJECTS ================= -->
+  <section id="projects">
+    <div class="eyebrow">projects/</div>
+    <h2>Things I've built</h2>
+    <div class="project-grid">
+
+      <div class="project-card">
+        <div class="project-thumb p1">portfolio/</div>
+        <div class="project-body">
+          <h3>Personal Portfolio Website</h3>
+          <p>Designed and developed a responsive portfolio website using HTML and CSS, with animations and interactive elements.</p>
+          <div class="project-links">
+            <a href="#">View demo</a>
+            <a href="#">Source code</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-thumb p2">college-mgmt-system/</div>
+        <div class="project-body">
+          <h3>College Management System</h3>
+          <p>An academic project: a basic system for managing student records.</p>
+          <div class="project-links">
+            <a href="#">View demo</a>
+            <a href="#">Source code</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-thumb p3">this-site/</div>
+        <div class="project-body">
+          <h3>This Portfolio</h3>
+          <p>The code-editor themed site you're looking at right now, built to showcase my projects and skills.</p>
+          <div class="project-links">
+            <a href="#">View demo</a>
+            <a href="#">Source code</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================= RESUME ================= -->
+  <section id="resume">
+    <div class="eyebrow">resume.pdf</div>
+    <h2>Resume</h2>
+    <div class="resume-box">
+      <p>Download a copy of my resume for a full overview of my skills and experience.</p>
+      <a class="btn" href="resume.pdf" download>Download Resume (PDF)</a>
+    </div>
+  </section>
+
+  <!-- ================= CONTACT ================= -->
+  <section id="contact">
+    <div class="eyebrow">contact.md</div>
+    <h2>Get in touch</h2>
+    <div class="contact-grid">
+      <a class="contact-row" href="mailto:kharepari706@gmail.com">
+        <span class="k">email</span>
+        <span class="v">kharepari706@gmail.com</span>
+      </a>
+      <a class="contact-row" href="tel:+916386007855">
+        <span class="k">phone</span>
+        <span class="v">+91 63860 07855</span>
+      </a>
+      <a class="contact-row" href="#" target="_blank">
+        <span class="k">linkedin</span>
+        <span class="v">Pari Khare</span>
+      </a>
+      <a class="contact-row" href="#" target="_blank">
+        <span class="k">location</span>
+        <span class="v">Lucknow, Uttar Pradesh</span>
+      </a>
+    </div>
+  </section>
+
+  <footer>
+    <div>© 2026 Pari Khare. All rights reserved.</div>
+    <div class="links">
+      <a href="#about">about</a>
+      <a href="#projects">projects</a>
+      <a href="#contact">contact</a>
+    </div>
+  </footer>
+
+</body>
+</html>
